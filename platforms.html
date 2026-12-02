@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platforms — Faida POS & CareTrack · Altraware Technology</title>
+<meta name="description" content="Two live, clickable demos — a retail checkout and a care-centre dashboard. Kiswahili-first, offline-ready, M-Pesa native.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect x='1' y='1' width='20' height='20' rx='6.5' fill='%235b7cf0'/%3E%3Cpath d='M5.6 14.2v-2.1M11 14.2V7.4M16.4 14.2V5' stroke='white' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('altraware-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script defer src="assets/js/main.js"></script>
+<script defer src="assets/js/platforms.js"></script>
+</head>
+<body data-page="platforms">
+<div id="nav-slot"></div>
+<main>
+  <section class="page-hero">
+    <div class="wrap ph-inner">
+      <span class="eyebrow fade-up" style="--d:.1s">Interactive platforms</span>
+      <h1 data-split-hero>Don't take our word. <span class="serif-i hl">Touch the software.</span></h1>
+      <p class="ph-sub fade-up" style="--d:.5s">Two live, clickable demos — a retail checkout and a care-centre dashboard. Built the Altraware way: Kiswahili-first, offline-ready, M-Pesa native.</p>
+    </div>
+  </section>
+  <div class="ph-rule"></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Choose a platform" data-reveal>
+        <button role="tab" aria-selected="true" data-tab="faida" class="active">Faida POS</button>
+        <button role="tab" aria-selected="false" data-tab="care">CareTrack</button>
+      </div>
+
+      <!-- FAIDA -->
+      <div class="tab-panel" id="panel-faida" role="tabpanel">
+        <div class="pos-shell" data-reveal>
+          <div class="pos-left">
+            <div class="pos-head">
+              <div class="ph-brand"><span class="ph-logo">F</span><div><b>Faida POS</b><small>Duka la Neema · Kariakoo · <span class="online">● Online</span></small></div></div>
+              <div class="pos-badges"><span>SW / EN</span><span>Offline-ready</span></div>
+            </div>
+            <p class="pos-label">Tap items to add — gusa bidhaa kuweka</p>
+            <div class="pos-items" id="pos-items"></div>
+          </div>
+          <div class="pos-right">
+            <h3>Receipt <button id="pos-clear" type="button">Clear</button></h3>
+            <p class="pos-receipt-meta">#FD-8241 · 08:38 · Cashier: Neema</p>
+            <div class="pos-lines" id="pos-lines"><p class="pos-empty">Cart is empty —<br>tap items to start a sale</p></div>
+            <div class="pos-totals">
+              <div><span>Subtotal</span><b id="pos-sub">TSh 0</b></div>
+              <div><span>VAT (18%)</span><b id="pos-vat">TSh 0</b></div>
+              <div class="grand"><span>Total</span><b id="pos-total">TSh 0</b></div>
+            </div>
+            <div class="pos-pay" id="pos-pay">
+              <button type="button" data-pay="M-PESA" class="active">M-PESA</button>
+              <button type="button" data-pay="TIGO">TIGO</button>
+              <button type="button" data-pay="CASH">CASH</button>
+            </div>
+            <button class="pos-charge" id="pos-charge" type="button" disabled>Charge TSh 0</button>
+            <p class="pos-note">STK push simulation · No real charge</p>
+          </div>
+        </div>
+
+        <div class="mini-stats" data-reveal style="margin-top:clamp(22px,3vw,36px)">
+          <div><b>0.8s</b><span>Avg. sale checkout</span></div>
+          <div><b>100%</b><span>Works offline</span></div>
+          <div><b>3×</b><span>Faster stock-take</span></div>
+          <div><b>SMS</b><span>Daily report to owner</span></div>
+        </div>
+
+        <div class="platform-detail">
+          <div class="pd-img" data-reveal><img src="https://res.cloudinary.com/oc8018um/image/upload/f_auto,q_auto,w_840,dpr_auto/v1791497492/faidahq.png" alt="Faida POS dashboard" loading="lazy"></div>
+          <div data-reveal>
+            <span class="eyebrow">Retail · Duka · Restaurant</span>
+            <h2 style="font-size:clamp(30px,3.6vw,52px);font-weight:400;letter-spacing:-.03em;margin-top:20px">Faida POS</h2>
+            <p class="prose" style="margin-top:18px">Sales, inventory tracking, staff accounts &amp; instant thermal receipts. Works 100% offline on any Android device.</p>
+            <ul class="check-list">
+              <li>100% offline-first sales &amp; digital receipts</li>
+              <li>Smart stock alarms &amp; low inventory alerts</li>
+              <li>Daily automated sales summaries &amp; exports</li>
+              <li>Stock-take in a third of the time</li>
+            </ul>
+            <div class="btn-row">
+              <a class="btn" href="https://faida-hq.vercel.app/" target="_blank" rel="noopener"><span class="lbl">Open live web app</span><span class="dot"><svg viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <a class="text-link" href="https://github.com/mwijay12/faida-pos-releases/releases/download/Faida/faida.pos.apk">Download APK ↓</a>
+              <a class="text-link" href="https://github.com/mwijay12/faida-pos-releases" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARETRACK -->
+      <div class="tab-panel" id="panel-care" role="tabpanel" hidden>
+        <div class="platform-detail" style="margin-top:0">
+          <div class="pd-img" data-reveal><img src="https://res.cloudinary.com/oc8018um/image/upload/f_auto,q_auto,w_840,dpr_auto/v1791639277/Screenshot_2026-10-03_130847.png" alt="CareTrack dashboard" loading="lazy"></div>
+          <div data-reveal>
+            <span class="eyebrow">Care centres · Schools · NGOs</span>
+            <h2 style="font-size:clamp(30px,3.6vw,52px);font-weight:400;letter-spacing:-.03em;margin-top:20px">CareTrack</h2>
+            <p class="prose" style="margin-top:18px">Attendance, health notes, fees &amp; guardian updates — with privacy by design.</p>
+            <ul class="check-list">
+              <li>One-tap attendance with guardian SMS</li>
+              <li>Health &amp; meal logs per child</li>
+              <li>Fees by M-Pesa with auto receipts</li>
+              <li>Role-based access · audit log · encrypted</li>
+            </ul>
+            <div class="btn-row">
+              <a class="btn" href="https://caretrack-six.vercel.app/dashboard" target="_blank" rel="noopener"><span class="lbl">Open live web app</span><span class="dot"><svg viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              <a class="text-link" href="contact.html">Talk to us about CareTrack <span class="arr">→</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="mini-stats" data-reveal style="margin-top:clamp(30px,4vw,50px)">
+          <div><b>48</b><span>Children per centre · typical</span></div>
+          <div><b>min</b><span>Attendance in minutes</span></div>
+          <div><b>SMS</b><span>Guardian arrival alerts</span></div>
+          <div><b>2G</b><span>Syncs on weak networks</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-panel" style="padding-top:0">
+    <div class="wrap"><div class="cta-box" data-reveal>
+      <span class="eyebrow center">Deployed &amp; supported</span>
+      <h2 style="margin-top:24px">Want this running in<br><span class="serif-i">your business?</span></h2>
+      <p>Faida POS and CareTrack are deployed, tailored and supported — from TSh 8M, installed in weeks.</p>
+      <div class="btn-row"><a class="btn lg" href="contact.html"><span class="lbl">Book a demo at your premises</span><span class="dot"><svg viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn ghost lg" href="pricing.html">See pricing</a></div>
+    </div></div>
+  </section>
+</main>
+<div id="footer-slot"></div>
+<div class="pos-toast" id="pos-toast" role="status"></div>
+</body>
+</html>
