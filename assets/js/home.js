@@ -16,7 +16,7 @@
   var darkChars = AW.splitChars(h2);
   var heroProgress = 0;
 
-  var ACCENT = "#3f7cff", GHOST = "#ffffff";
+  var ACCENT = "#9276dd", GHOST = "#ffffff";
   var darkFinal = "#ffffff", darkAccent = "#8fe6f4", darkGhost = "#5c6f92";
 
   function ink() { return AW.cssVar("--ink"); }
@@ -46,7 +46,7 @@
   }
 
   /* scroll-driven scenes */
-  var nav = $("#nav"), split = $("#split"), row = $("#row"), ship = $("#ship");
+  var nav = $("#nav"), split = $("#split"), row = $("#row"), scenePhoto = $("#scene-photo");
   var ticking = false;
 
   function onScroll() {
@@ -69,9 +69,9 @@
       if (reduced) p2 = 1;
       AW.paint(darkChars, p2, .35, darkFinal, darkAccent, darkGhost, darkAccent);
       if (row) row.classList.toggle("in", p2 > .92);
-      if (ship) {
+      if (scenePhoto) {
         var sc = 1.08 - .08 * clamp(1 - top / window.innerHeight, 0, 1);
-        ship.style.transform = "scale(" + sc.toFixed(4) + ")";
+        scenePhoto.style.transform = "scale(" + sc.toFixed(4) + ")";
       }
     }
     ticking = false;
