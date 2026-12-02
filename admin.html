@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Altraware Studio — Local Content Workspace</title>
+  <meta name="theme-color" content="#f6f7fb">
+  <link rel="icon" type="image/png" href="assets/images/altraware-mark.png">
+  <script>try{var t=localStorage.getItem('altraware-theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#060b14':'#f6f7fb';}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <script defer src="assets/js/admin.js"></script>
+</head>
+<body class="admin-body">
+  <div class="studio-shell">
+    <aside class="studio-rail" id="studio-rail">
+      <a class="studio-brand" href="index.html"><img src="assets/images/altraware-mark.png" alt=""><span>Altraware<small>Studio</small></span></a>
+      <div class="rail-label">Workspace</div>
+      <nav class="studio-nav" aria-label="Studio sections">
+        <button class="studio-link active" data-view="overview" type="button"><span class="nav-symbol">⌂</span>Overview</button>
+        <button class="studio-link" data-view="home" type="button"><span class="nav-symbol">↗</span>Homepage</button>
+        <button class="studio-link" data-view="work" type="button"><span class="nav-symbol">▤</span>Featured work</button>
+        <button class="studio-link" data-view="services" type="button"><span class="nav-symbol">◫</span>Services</button>
+        <button class="studio-link" data-view="preview" type="button"><span class="nav-symbol">◉</span>Preview site</button>
+        <button class="studio-link" data-view="settings" type="button"><span class="nav-symbol">⚙</span>Workspace settings</button>
+      </nav>
+      <div class="rail-spacer"></div>
+      <div class="rail-note"><span class="rail-note-mark">i</span><div><b>Local draft space</b><p>Changes stay in this browser until exported and deployed.</p></div></div>
+      <a class="rail-back" href="index.html"><span>←</span>Back to website</a>
+      <div class="rail-bottom"><img src="assets/images/altraware-mark.png" alt=""><span>Dar es Salaam, Tanzania</span></div>
+    </aside>
+
+    <div class="studio-workspace">
+      <header class="studio-topbar">
+        <button class="rail-toggle" id="rail-toggle" type="button" aria-label="Toggle workspace navigation">☰</button>
+        <div class="crumb"><span>Altraware</span><i>/</i><b id="crumb-current">Overview</b></div>
+        <div class="top-actions">
+          <span class="local-state"><i></i><span>Local workspace</span></span>
+          <button class="theme-toggle-studio" id="theme-toggle" type="button" aria-label="Toggle light and dark theme"><span class="theme-sun">☼</span><span class="theme-moon">◐</span></button>
+          <button class="save-button" id="save-draft" type="button" disabled>Save draft</button>
+        </div>
+      </header>
+
+      <main class="studio-main">
+        <!-- Overview -->
+        <section class="studio-view active" data-panel="overview">
+          <div class="studio-heading">
+            <div><p class="studio-kicker">Altraware site workspace</p><h1>Make the next edit <span>count.</span></h1><p class="studio-lead">Review the words and work that shape the public site. Make a draft, check it in preview, then export it for the production build.</p></div>
+            <a class="quiet-action" href="index.html" target="_blank" rel="noopener">Open live site <span>↗</span></a>
+          </div>
+          <div class="local-banner"><span class="banner-icon">i</span><p><b>This is a local content editor prototype.</b> Drafts are saved only in this browser. It has no login, server, database or production publishing connection yet.</p><button type="button" data-view-link="settings">How drafts work</button></div>
+          <div class="ledger" aria-label="Website content summary">
+            <div><strong>07</strong><span>Public pages</span></div><div><strong>03</strong><span>Featured projects</span></div><div><strong>03</strong><span>Service summaries</span></div><div class="ledger-state"><strong><i></i><span id="draft-summary">No local edits</span></strong><span>Browser draft status</span></div>
+          </div>
+          <div class="overview-grid">
+            <section class="content-list">
+              <div class="list-heading"><div><p class="studio-kicker">Content map</p><h2>What visitors can read</h2></div><span class="subtle-count">7 pages</span></div>
+              <div class="page-row"><span class="page-icon">⌂</span><div><b>Homepage</b><small>Positioning, featured work and service summaries</small></div><button data-view-link="home" type="button">Edit</button></div>
+              <div class="page-row"><span class="page-icon">▤</span><div><b>Featured work</b><small>Three highlighted live platforms</small></div><button data-view-link="work" type="button">Edit</button></div>
+              <div class="page-row"><span class="page-icon">◫</span><div><b>Services &amp; pricing</b><small>Website, app and business system offers</small></div><button data-view-link="services" type="button">Edit</button></div>
+              <div class="page-row"><span class="page-icon">◎</span><div><b>Company pages</b><small>About, platforms, impact and contact</small></div><a href="about.html" target="_blank" rel="noopener">View ↗</a></div>
+            </section>
+            <aside class="focus-panel">
+              <p class="studio-kicker">A useful next step</p><h2>Make the message sharper.</h2><p>Start with the first screen. Can a new visitor tell who Altraware helps, what it builds, and what to do next?</p>
+              <button class="dark-action" data-view-link="home" type="button">Review homepage copy <span>→</span></button>
+              <div class="focus-rule"></div><p class="focus-caption">Good edits are specific: name a real user, a real outcome, and the action they can take.</p>
+            </aside>
+          </div>
+          <div class="overview-foot"><span>Designed around Altraware's actual pages and projects.</span><button data-view-link="preview" type="button">Check the site preview ↗</button></div>
+        </section>
+
+        <!-- Homepage editor -->
+        <section class="studio-view" data-panel="home" hidden>
+          <div class="studio-heading compact-heading"><div><p class="studio-kicker">Homepage · First impression</p><h1>Say what you <span>mean.</span></h1><p class="studio-lead">Edit the first screen visitors see. Keep the headline concrete and the next step obvious.</p></div><button class="quiet-action" data-view-link="preview" type="button">Open preview <span>↗</span></button></div>
+          <div class="editor-layout">
+            <form class="editor-form" data-editor-form>
+              <div class="form-section-head"><span>01</span><div><h2>Hero headline</h2><p>Three short pieces keep the accent and line break intentional.</p></div></div>
+              <label class="studio-field"><span>Lead-in</span><input type="text" maxlength="40" data-draft="homeHeadlineLead" required><small>For example: “Rooted at”</small></label>
+              <label class="studio-field"><span>Accent phrase</span><input type="text" maxlength="32" data-draft="homeHeadlineAccent" required><small>Keep it short; this phrase uses the Altraware violet.</small></label>
+              <label class="studio-field"><span>Second line</span><input type="text" maxlength="52" data-draft="homeHeadlineTail" required></label>
+              <label class="studio-field"><span>Supporting line</span><input type="text" maxlength="110" data-draft="homeIntro" required><small>One line that earns the visitor's attention.</small></label>
+              <div class="form-section-head separated"><span>02</span><div><h2>Primary action</h2><p>Use a label that tells people what will happen.</p></div></div>
+              <label class="studio-field"><span>Button label</span><input type="text" maxlength="36" data-draft="heroCtaLabel" required></label>
+              <label class="studio-field"><span>Button destination</span><select data-draft="heroCtaHref"><option value="contact.html">Contact page</option><option value="platforms.html">Platforms page</option><option value="services.html">Services page</option></select></label>
+            </form>
+            <aside class="editor-aside"><div class="mini-preview-head"><div><span class="preview-dot"></span>First screen preview</div><span>390 × responsive</span></div><div class="mini-browser"><div class="mini-browser-bar"><i></i><i></i><i></i><span>altraware.co.tz</span></div><div class="mini-hero"><div class="mini-mark"><img src="assets/images/altraware-mark.png" alt=""></div><div class="mini-navline"></div><p>Dar es Salaam · Est. 2025</p><h3><span data-preview="homeHeadlineLead"></span> <em data-preview="homeHeadlineAccent"></em><br><span data-preview="homeHeadlineTail"></span></h3><p class="mini-intro" data-preview="homeIntro"></p><button type="button" data-preview="heroCtaLabel"></button></div></div><p class="preview-help">This is a copy preview. Save your draft, then use “Preview site” to check the actual page layout.</p></aside>
+          </div>
+        </section>
+
+        <!-- Work editor -->
+        <section class="studio-view" data-panel="work" hidden>
+          <div class="studio-heading compact-heading"><div><p class="studio-kicker">Homepage · Selected work</p><h1>Show the work. <span>Not the hype.</span></h1><p class="studio-lead">Keep each project summary factual and useful. These three entries link to the live work currently featured on the home page.</p></div><button class="quiet-action" data-view-link="preview" type="button">Preview saved version <span>↗</span></button></div>
+          <div class="work-edit-list">
+            <article class="work-edit"><div class="work-index">01</div><div class="work-project"><img src="https://res.cloudinary.com/oc8018um/image/upload/f_auto,q_auto,w_240,dpr_auto/v1791497492/faidahq.png" alt=""><div><h2>Faida POS</h2><p>Retail · Live platform</p></div></div><div class="work-fields"><label class="studio-field"><span>Project name</span><input data-draft="projectFaidaTitle" maxlength="42" required></label><label class="studio-field"><span>What it does</span><textarea data-draft="projectFaidaSummary" maxlength="180" rows="3" required></textarea></label><label class="studio-field"><span>Live project URL</span><input data-draft="projectFaidaHref" type="url" inputmode="url" required></label></div></article>
+            <article class="work-edit"><div class="work-index">02</div><div class="work-project"><img src="https://res.cloudinary.com/oc8018um/image/upload/f_auto,q_auto,w_240,dpr_auto/v1791497518/uautconnect.png" alt=""><div><h2>UAUT Connect</h2><p>Education · Live platform</p></div></div><div class="work-fields"><label class="studio-field"><span>Project name</span><input data-draft="projectUautTitle" maxlength="42" required></label><label class="studio-field"><span>What it does</span><textarea data-draft="projectUautSummary" maxlength="180" rows="3" required></textarea></label><label class="studio-field"><span>Live project URL</span><input data-draft="projectUautHref" type="url" inputmode="url" required></label></div></article>
+            <article class="work-edit"><div class="work-index">03</div><div class="work-project"><img src="https://res.cloudinary.com/oc8018um/image/upload/f_auto,q_auto,w_240,dpr_auto/v1791497526/niketz_web.png" alt=""><div><h2>Nike TZ Store</h2><p>E-commerce · Live platform</p></div></div><div class="work-fields"><label class="studio-field"><span>Project name</span><input data-draft="projectNikeTitle" maxlength="42" required></label><label class="studio-field"><span>What it does</span><textarea data-draft="projectNikeSummary" maxlength="180" rows="3" required></textarea></label><label class="studio-field"><span>Live project URL</span><input data-draft="projectNikeHref" type="url" inputmode="url" required></label></div></article>
+          </div>
+        </section>
+
+        <!-- Services editor -->
+        <section class="studio-view" data-panel="services" hidden>
+          <div class="studio-heading compact-heading"><div><p class="studio-kicker">Homepage · Services</p><h1>Make the offer <span>clear.</span></h1><p class="studio-lead">Describe the outcome in everyday language. Starting prices remain visible on the public page and should be updated in source if they change.</p></div><a class="quiet-action" href="pricing.html" target="_blank" rel="noopener">Review full pricing ↗</a></div>
+          <div class="service-edit-grid">
+            <article class="service-edit"><span class="service-mark">W</span><h2>Websites</h2><p class="service-price">Public price: from TSh 350,000</p><label class="studio-field"><span>Homepage summary</span><textarea rows="5" maxlength="240" data-draft="serviceWebSummary"></textarea></label></article>
+            <article class="service-edit"><span class="service-mark">A</span><h2>Apps</h2><p class="service-price">Public price: from TSh 800,000</p><label class="studio-field"><span>Homepage summary</span><textarea rows="5" maxlength="240" data-draft="serviceAppSummary"></textarea></label></article>
+            <article class="service-edit"><span class="service-mark">S</span><h2>Business systems</h2><p class="service-price">Public price: from TSh 1,200,000</p><label class="studio-field"><span>Homepage summary</span><textarea rows="5" maxlength="240" data-draft="serviceSystemSummary"></textarea></label></article>
+          </div>
+        </section>
+
+        <!-- Preview -->
+        <section class="studio-view" data-panel="preview" hidden>
+          <div class="studio-heading compact-heading"><div><p class="studio-kicker">Review · Production pages</p><h1>Check it in <span>context.</span></h1><p class="studio-lead">Preview the public pages on this device. Save local changes first so the site can load them from browser storage.</p></div><span class="preview-local-label"><i></i>Browser preview</span></div>
+          <div class="preview-toolbar"><label for="preview-page">Page</label><select id="preview-page"><option value="index.html">Homepage</option><option value="about.html">About</option><option value="services.html">Services</option><option value="platforms.html">Platforms</option><option value="impact.html">Impact</option><option value="pricing.html">Pricing</option><option value="contact.html">Contact</option></select><div class="viewport-switch"><button class="active" type="button" data-viewport="desktop">Wide</button><button type="button" data-viewport="mobile">Mobile</button></div><button class="refresh-preview" id="refresh-preview" type="button">Refresh preview ↻</button></div>
+          <div class="preview-stage"><iframe id="site-preview" title="Altraware website preview" src="index.html?preview=studio"></iframe></div>
+          <p class="preview-footnote">This is a browser preview of the current static pages. It is not a public deployment and has no editing access to other visitors' browsers.</p>
+        </section>
+
+        <!-- Settings -->
+        <section class="studio-view" data-panel="settings" hidden>
+          <div class="studio-heading compact-heading"><div><p class="studio-kicker">Workspace · Controls</p><h1>Keep this <span>honest.</span></h1><p class="studio-lead">This prototype runs without a backend. Here is what it can do today — and what needs building before production use.</p></div></div>
+          <div class="settings-layout">
+            <section class="settings-section"><div class="form-section-head"><span>01</span><div><h2>Appearance</h2><p>Choose the workspace theme. It is shared with the public site on this browser.</p></div></div><div class="theme-choices"><button class="theme-choice" data-theme-value="light" type="button"><span class="theme-swatch light-swatch"></span><span><b>Light</b><small>Paper &amp; violet</small></span></button><button class="theme-choice" data-theme-value="dark" type="button"><span class="theme-swatch dark-swatch"></span><span><b>Dark</b><small>Midnight &amp; violet</small></span></button></div></section>
+            <section class="settings-section"><div class="form-section-head"><span>02</span><div><h2>Draft data</h2><p>Edits are stored in local browser storage, not uploaded anywhere.</p></div></div><div class="setting-actions"><button class="outline-action" id="export-draft" type="button">Export draft JSON</button><label class="outline-action import-label">Import draft JSON<input id="import-draft" type="file" accept="application/json,.json"></label><button class="text-danger" id="reset-draft" type="button">Discard local draft &amp; reset</button></div></section>
+            <section class="settings-section production-note"><span class="banner-icon">i</span><div><h2>Before calling this a production admin</h2><p>It needs authenticated accounts, server-side storage, roles, backups, validation and a real publish workflow. Those are intentionally not faked in this static prototype.</p></div></section>
+          </div>
+        </section>
+      </main>
+      <div class="studio-toast" id="studio-toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</body>
+</html>
