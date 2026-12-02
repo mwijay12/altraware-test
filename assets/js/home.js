@@ -14,16 +14,18 @@
   var heroChars = AW.splitChars(h1);
   var stmtChars = AW.splitChars(stmt);
   var darkChars = AW.splitChars(h2);
+  var heroProgress = 0;
 
   var ACCENT = "#3f7cff", GHOST = "#ffffff";
   var darkFinal = "#ffffff", darkAccent = "#8fe6f4", darkGhost = "#5c6f92";
 
   function ink() { return AW.cssVar("--ink"); }
   function flag() { return AW.cssVar("--accent"); }
+  function ghost() { return AW.cssVar("--bg"); }
 
   /* first paint at p=0 */
-  AW.paint(heroChars, 0, .35, ink(), ACCENT, GHOST, flag());
-  AW.paint(stmtChars, 0, .16, ink(), ACCENT, GHOST, flag());
+  AW.paint(heroChars, 0, .35, ink(), ACCENT, ghost(), flag());
+  AW.paint(stmtChars, 0, .16, ink(), ACCENT, ghost(), flag());
   AW.paint(darkChars, 0, .35, darkFinal, darkAccent, darkGhost, darkAccent);
 
   /* bowl */
@@ -32,13 +34,13 @@
 
   /* hero time-based reveal */
   function heroIntro() {
-    if (reduced) { AW.paint(heroChars, 1, .35, ink(), ACCENT, GHOST, flag()); return; }
+    if (reduced) { heroProgress = 1; AW.paint(heroChars, 1, .35, ink(), ACCENT, ghost(), flag()); return; }
     var start = null;
     function step(ts) {
       if (!start) start = ts;
-      var p = clamp((ts - start) / 1250, 0, 1);
-      AW.paint(heroChars, p, .35, ink(), ACCENT, GHOST, flag());
-      if (p < 1) requestAnimationFrame(step);
+      heroProgress = clamp((ts - start) / 1250, 0, 1);
+      AW.paint(heroChars, heroProgress, .35, ink(), ACCENT, ghost(), flag());
+      if (heroProgress < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
   }
@@ -57,7 +59,7 @@
     stmt.style.transform = "translateY(" + ty.toFixed(1) + "px)";
     var p = clamp((q - .56) / 2.03, 0, 1);
     if (reduced) p = 1;
-    AW.paint(stmtChars, p, .16, ink(), ACCENT, GHOST, flag());
+    AW.paint(stmtChars, p, .16, ink(), ACCENT, ghost(), flag());
     if (nav) nav.classList.toggle("on", p > .4);
 
     /* dark split */
@@ -77,7 +79,10 @@
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
   window.addEventListener("scroll", req, { passive: true });
   window.addEventListener("resize", req);
-  window.addEventListener("themechange", req);
+  window.addEventListener("themechange", function () {
+    AW.paint(heroChars, heroProgress, .35, ink(), ACCENT, ghost(), flag());
+    req();
+  });
 
   /* boot */
   requestAnimationFrame(function () {

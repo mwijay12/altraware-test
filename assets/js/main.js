@@ -10,11 +10,8 @@
   var smooth = function (x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
   var lerp = function (a, b, t) { return a + (b - a) * t; };
 
-  /* ---------------- inline SVG marks ---------------- */
-  var MARK = '<svg viewBox="0 0 22 22" fill="none" aria-hidden="true">' +
-    '<rect x="1" y="1" width="20" height="20" rx="6.5" fill="#5b7cf0"/>' +
-    '<path d="M5.6 14.2v-2.1M11 14.2V7.4M16.4 14.2V5" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>' +
-    '</svg>';
+  /* The supplied Altraware brand mark is shared by the nav, footer and intro. */
+  var MARK = '<img src="assets/images/altraware-mark.png" alt="" aria-hidden="true">';
   var CHEVRON = '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var SUN = '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg>';
   var MOON = '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>';
@@ -83,6 +80,18 @@
         "</div>" +
       "</footer>";
     var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
+  }
+
+  /* ---------------- brand intro / splash ---------------- */
+  function initSplash() {
+    var splash = $("#splash");
+    if (!splash) return;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var done = function () {
+      splash.classList.add("is-out");
+      window.setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, reduced ? 0 : 700);
+    };
+    window.setTimeout(done, reduced ? 0 : 1150);
   }
 
   /* ---------------- theme ---------------- */
@@ -216,11 +225,15 @@
     this.cur = { tip: -.3, half: .3, soft: .1 };
     this.start = performance.now();
     this.q = 0;
-    this.rim = hexRgb("#d2daff"); this.core = hexRgb("#8fd5f1");
-    this.outside = hexRgb(cssVar("--bg") || "#ffffff");
+    this.rim = hexRgb(cssVar("--bowl-rim") || "#d2daff"); this.core = hexRgb(cssVar("--bowl-core") || "#8fd5f1");
+    this.outside = hexRgb(cssVar("--bowl-outside") || cssVar("--bg") || "#ffffff");
     this.reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var self = this;
-    window.addEventListener("themechange", function () { self.outside = hexRgb(cssVar("--bg")); });
+    window.addEventListener("themechange", function () {
+      self.outside = hexRgb(cssVar("--bowl-outside") || cssVar("--bg"));
+      self.rim = hexRgb(cssVar("--bowl-rim") || "#d2daff");
+      self.core = hexRgb(cssVar("--bowl-core") || "#8fd5f1");
+    });
     window.addEventListener("resize", function () { self.q = window.scrollY / window.innerHeight; });
     this.q = window.scrollY / window.innerHeight;
     if (this.reduced) { this.cur = { tip: table(0, TIP), half: table(0, HALF), soft: table(0, SOFT) }; }
@@ -302,21 +315,27 @@
     var h = $("[data-split-hero]");
     if (!h) return;
     var chars = splitChars(h);
-    var final = cssVar("--ink"), accent = "#3f7cff", ghost = document.documentElement.getAttribute("data-theme") === "dark" ? "#0b1d3a" : "#ffffff";
-    var flag = cssVar("--accent");
+    var final = cssVar("--ink"), accent = "#3f7cff", ghost = cssVar("--bg");
+    var flag = cssVar("--accent"), progress = 0;
     paint(chars, 0, .35, final, accent, ghost, flag);
     var start = null;
     function step(ts) {
       if (!start) start = ts;
-      var p = clamp((ts - start) / 1250, 0, 1);
-      paint(chars, p, .35, cssVar("--ink"), accent, ghost, cssVar("--accent"));
-      if (p < 1) requestAnimationFrame(step);
+      progress = clamp((ts - start) / 1250, 0, 1);
+      ghost = cssVar("--bg");
+      paint(chars, progress, .35, cssVar("--ink"), accent, ghost, cssVar("--accent"));
+      if (progress < 1) requestAnimationFrame(step);
     }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { paint(chars, 1, .35, final, accent, ghost, flag); }
+    window.addEventListener("themechange", function () {
+      ghost = cssVar("--bg");
+      paint(chars, progress, .35, cssVar("--ink"), accent, ghost, cssVar("--accent"));
+    });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { progress = 1; paint(chars, 1, .35, cssVar("--ink"), accent, cssVar("--bg"), cssVar("--accent")); }
     else requestAnimationFrame(step);
   }
 
   /* ---------------- boot ---------------- */
+  initSplash();
   buildNav();
   buildFooter();
   initTheme();

@@ -1,6 +1,6 @@
 # Altraware Technology website
 
-A multi-page, static HTML/CSS/vanilla JavaScript website for Altraware Technology. No build step or framework is required.
+A multi-page, static HTML/CSS/vanilla JavaScript website for Altraware Technology. The supplied Altraware mark is in `assets/images/altraware-mark.png`. No build step or framework is required.
 
 ## Pages
 
