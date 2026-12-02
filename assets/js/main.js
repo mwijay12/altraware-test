@@ -131,6 +131,26 @@
     }
   }
 
+  /* ---------------- local content draft overlay ---------------- */
+  function applySiteDraft() {
+    var saved;
+    try { saved = JSON.parse(localStorage.getItem("altraware-site-draft-v1") || "null"); }
+    catch (e) { return; }
+    if (!saved || typeof saved !== "object") return;
+    $$('[data-site-edit]').forEach(function (el) {
+      var value = saved[el.getAttribute("data-site-edit")];
+      if (typeof value === "string") el.textContent = value;
+    });
+    $$('[data-site-href]').forEach(function (el) {
+      var value = saved[el.getAttribute("data-site-href")];
+      if (typeof value !== "string") return;
+      try {
+        var safe = new URL(value, window.location.href);
+        if (safe.protocol === "https:" || safe.origin === window.location.origin) el.setAttribute("href", value);
+      } catch (e) {}
+    });
+  }
+
   /* ---------------- reveal on scroll ---------------- */
   function initReveal() {
     var els = $$("[data-reveal]");
@@ -342,6 +362,7 @@
   initMenu();
   initNav();
   initReveal();
+  applySiteDraft();
   initPageHero();
   document.documentElement.classList.add("js");
   if (PAGE !== "home") requestAnimationFrame(function () { document.body.classList.add("ready"); });
