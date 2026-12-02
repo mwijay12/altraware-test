@@ -245,14 +245,14 @@
     this.cur = { tip: -.3, half: .3, soft: .1 };
     this.start = performance.now();
     this.q = 0;
-    this.rim = hexRgb(cssVar("--bowl-rim") || "#d2daff"); this.core = hexRgb(cssVar("--bowl-core") || "#8fd5f1");
+    this.rim = hexRgb(cssVar("--bowl-rim") || "#e6def3"); this.core = hexRgb(cssVar("--bowl-core") || "#d6c6ef");
     this.outside = hexRgb(cssVar("--bowl-outside") || cssVar("--bg") || "#ffffff");
     this.reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var self = this;
     window.addEventListener("themechange", function () {
       self.outside = hexRgb(cssVar("--bowl-outside") || cssVar("--bg"));
-      self.rim = hexRgb(cssVar("--bowl-rim") || "#d2daff");
-      self.core = hexRgb(cssVar("--bowl-core") || "#8fd5f1");
+      self.rim = hexRgb(cssVar("--bowl-rim") || "#e6def3");
+      self.core = hexRgb(cssVar("--bowl-core") || "#d6c6ef");
     });
     window.addEventListener("resize", function () { self.q = window.scrollY / window.innerHeight; });
     this.q = window.scrollY / window.innerHeight;
@@ -335,7 +335,7 @@
     var h = $("[data-split-hero]");
     if (!h) return;
     var chars = splitChars(h);
-    var final = cssVar("--ink"), accent = "#3f7cff", ghost = cssVar("--bg");
+    var final = cssVar("--ink"), accent = "#9276dd", ghost = cssVar("--bg");
     var flag = cssVar("--accent"), progress = 0;
     paint(chars, 0, .35, final, accent, ghost, flag);
     var start = null;
